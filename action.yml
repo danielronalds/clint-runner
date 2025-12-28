@@ -1,0 +1,27 @@
+name: 'Clint CI Runner'
+description: 'Run Clint Pipelines in your CI'
+author: 'Daniel Ronalds'
+
+branding:
+  icon: 'apeture'
+  color: 'blue'
+
+inputs:
+  go-version:
+    description: 'Go version to use'
+    default: '1.25'
+  pipeline:
+    description: 'The pipeline to run'
+
+runs:
+  using: 'composite'
+  steps:
+    - name: Set up Go
+      uses: actions/setup-go@v5
+      with:
+        go-version: ${{ inputs.go-version }}
+    - name: Install and Run
+      shell: bash
+      run: |
+        go install github.com/danielronalds/clint@latest
+        clint ${{ inputs.pipeline }}
